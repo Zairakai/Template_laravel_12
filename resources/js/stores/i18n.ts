@@ -1,7 +1,12 @@
 import { type TranslationData, createI18n } from '@zairakai/js-i18n'
 import { defineStore } from 'pinia'
 import { ref } from 'vue'
-import { availableLocales, defaultLocale, fallbackLocale, transEndpoint } from '../config/i18n'
+import {
+  availableLocales,
+  defaultLocale,
+  fallbackLocale,
+  transEndpoint,
+} from '../config/i18n'
 
 export const useI18nStore = defineStore('i18n', () => {
   const locale = ref(defaultLocale)
@@ -11,7 +16,9 @@ export const useI18nStore = defineStore('i18n', () => {
   const t = ref(createI18n({}, defaultLocale))
 
   async function loadLocale(lang: string): Promise<void> {
-    const target = Object.keys(availableLocales).includes(lang) ? lang : fallbackLocale
+    const target = Object.keys(availableLocales).includes(lang)
+      ? lang
+      : fallbackLocale
 
     if (translations.value[target]) {
       applyLocale(target)
@@ -24,11 +31,14 @@ export const useI18nStore = defineStore('i18n', () => {
     })
 
     if (!response.ok) {
-      console.error(`[i18n] Failed to load locale "${target}": ${response.status}`)
+      console.error(
+        `[i18n] Failed to load locale "${target}": ${response.status}`,
+      )
       return
     }
 
-    translations.value[target] = (await response.json()) as TranslationData[string]
+    translations.value[target] =
+      (await response.json()) as TranslationData[string]
     applyLocale(target)
   }
 

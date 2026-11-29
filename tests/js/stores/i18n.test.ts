@@ -26,7 +26,7 @@ describe('useI18nStore', () => {
       vi.fn().mockResolvedValue({
         ok: true,
         json: vi.fn().mockResolvedValue(mockTranslations),
-      })
+      }),
     )
 
     const store = useI18nStore()
@@ -43,7 +43,7 @@ describe('useI18nStore', () => {
       vi.fn().mockResolvedValue({
         ok: true,
         json: vi.fn().mockResolvedValue(mockTranslations),
-      })
+      }),
     )
 
     const store = useI18nStore()
@@ -72,7 +72,7 @@ describe('useI18nStore', () => {
       vi.fn().mockResolvedValue({
         ok: false,
         status: 401,
-      })
+      }),
     )
 
     const store = useI18nStore()

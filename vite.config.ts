@@ -1,4 +1,4 @@
 import { defineConfig } from 'vite'
-import { createViteConfig } from './vite.modules'
+import { createViteConfig } from './vite.modules.ts'
 
-export default defineConfig(({ command, mode }) => createViteConfig({ command, mode }))
+export default defineConfig(({ mode }) => createViteConfig({ mode }))
