@@ -1,51 +1,131 @@
-# Dependencies — regenerated locally, never committed
+# JetBrains (PhpStorm, WebStorm)
+# ----------------
+.idea/
+.idea_modules/
+*.iml
+*.ipr
+*.iws
+
+# Visual Studio Code and derivatives
+# ----------------
+.vscode/
+.history/
+
+# Other editors
+# ----------------
+.fleet/
+.zed/
+.vs/
+*.sublime-project
+*.sublime-workspace
+.project
+.classpath
+.settings/
+nbproject/
+*.swp
+*.swo
+*~
+
+# AI assistants
+# ----------------
+# Personal instruction files: not published (the KB repositories force them with exceptions)
+AGENTS.md
+CLAUDE.md
+GEMINI.md
+*.local.md
+.claude/settings.local.json
+.aider*
+.cursor/
+.windsurf/
+.continue/
+.codex/
+.gemini/
+
+# Editor and IDE files of the project
+# ----------------
+.phpactor.json
+/.nova
+
+# Dependencies
+# ----------------
 /vendor
 /node_modules
-
-# Lock files — not committed in templates
+.npm/
 
 # Build output
+# ----------------
 /build
+/dist
 /public/build
 /public/hot
+/public/storage
 
 # Laravel runtime
-/public/storage
+# ----------------
 /storage/*.key
 /storage/pail
 
-# Secrets & local config
+# Tests and coverage
+# ----------------
+/.phpunit.cache
+.phpunit.result.cache
+/coverage
+clover.xml
+junit.xml
+*.lcov
+
+# Caches
+# ----------------
+.cache/
+.php-cs-fixer.cache
+.phpstan.cache
+.rector.cache
+.eslintcache
+.stylelintcache
+.prettiercache
+.vite/
+
+# Logs
+# ----------------
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# Environment and secrets
+# ----------------
 # Committed: .env.example, .env.testing, .env.production (CI template, no real values)
 # Ignored:   .env (actual secrets), .env.backup
 .env
 .env.backup
 /auth.json
 docker-compose.override.yml
-
-# Test cache
-/.phpunit.cache
-.phpunit.result.cache
-
-# IDE & editors
-.phpactor.json
-/.idea
-/.vscode
-/.nova
-/.fleet
-/.zed
-
-# Legacy & package manager logs
 Homestead.json
 Homestead.yaml
-npm-debug.log
-yarn-error.log
+*.local
 
-# Dev Tools (zairakai/laravel-dev-tools)
+# Temporary and backup files
+# ----------------
+*.tmp
+*.temp
+*.bak
+*.orig
+*.rej
+/tmp/
+
+# Dev Tools temporary files
+# ----------------
+# Same title and lines as the block of laravel-dev-tools, so it adds nothing
 .*.tmp.*
-# config/dev-tools/
+.dev-tools-backup/
 
-# Dev Tools - Generated temporary files
-.*.tmp.*
-
-# Dev Tools - Published configs (optional, uncomment to ignore)
-# config/dev-tools/
+# Operating system
+# ----------------
+.DS_Store
+.AppleDouble
+.LSOverride
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+$RECYCLE.BIN/
