@@ -76,13 +76,15 @@ return [
         ],
 
         'failover' => [
-            'transport' => 'failover',
-            'mailers'   => ['smtp', 'log'],
+            'transport'   => 'failover',
+            'mailers'     => ['smtp', 'log'],
+            'retry_after' => 60,
         ],
 
         'roundrobin' => [
-            'transport' => 'roundrobin',
-            'mailers'   => ['ses', 'postmark'],
+            'transport'   => 'roundrobin',
+            'mailers'     => ['ses', 'postmark'],
+            'retry_after' => 60,
         ],
     ],
 

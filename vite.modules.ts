@@ -1,7 +1,7 @@
 import vue from '@vitejs/plugin-vue'
 import laravel from 'laravel-vite-plugin'
 import path from 'node:path'
-import { loadEnv, type UserConfig } from 'vite'
+import { type PluginOption, type UserConfig, loadEnv } from 'vite'
 
 // MODULE: Paths
 // ================
@@ -36,19 +36,24 @@ interface EnvVars {
 
 export function getEnvironmentVars(mode: string): EnvVars {
   const env = loadEnv(mode, process.cwd(), '')
-  const isLocal = 'local' === env['APP_ENV']
-  const sourcemap = isLocal && 'true' === env['VITE_SOURCEMAP']
+  const isLocal = env['APP_ENV'] === 'local'
+  const sourcemap = isLocal && env['VITE_SOURCEMAP'] === 'true'
 
   return { env, isLocal, sourcemap }
 }
 
 // MODULE: Plugins
 // ================
-export function createPlugins() {
+export function createPlugins(): PluginOption[] {
   return [
     laravel({
       input: entryPoints,
-      refresh: ['resources/js/**', 'resources/scss/**', 'resources/views/**', 'routes/**'],
+      refresh: [
+        'resources/js/**',
+        'resources/scss/**',
+        'resources/views/**',
+        'routes/**',
+      ],
     }),
     vue(),
   ]
@@ -56,7 +61,10 @@ export function createPlugins() {
 
 // MODULE: Build
 // ================
-export function createBuildConfig({ isLocal, sourcemap }: Pick<EnvVars, 'isLocal' | 'sourcemap'>) {
+export function createBuildConfig({
+  isLocal,
+  sourcemap,
+}: Pick<EnvVars, 'isLocal' | 'sourcemap'>) {
   return {
     cssSourcemap: sourcemap,
     minify: isLocal ? (false as const) : ('oxc' as const),
@@ -67,7 +75,11 @@ export function createBuildConfig({ isLocal, sourcemap }: Pick<EnvVars, 'isLocal
         entryFileNames: 'assets/js/[name]-[hash].js',
         // Rolldown (Vite 8) only accepts a function here.
         manualChunks(id: string): string | undefined {
-          return /[\\/]node_modules[\\/](pinia|vue|vue-router|@vue)[\\/]/.test(id) ? 'vue-vendor' : undefined
+          return /[\\/]node_modules[\\/](pinia|vue|vue-router|@vue)[\\/]/.test(
+            id,
+          )
+            ? 'vue-vendor'
+            : undefined
         },
       },
     },
@@ -93,9 +105,8 @@ export function createServerConfig({ env }: Pick<EnvVars, 'env'>) {
 
 // MODULE: CSS
 // ================
-export function createCssConfig({ sourcemap }: Pick<EnvVars, 'sourcemap'>) {
+export function createCssConfig() {
   return {
-    devSourcemap: sourcemap,
     preprocessorOptions: {
       scss: {
         api: 'modern-compiler' as const,
@@ -107,12 +118,13 @@ export function createCssConfig({ sourcemap }: Pick<EnvVars, 'sourcemap'>) {
 
 // Factory
 // ================
-export function createViteConfig({ command, mode }: { command: string; mode: string }): UserConfig {
+export function createViteConfig({ mode }: { mode: string }): UserConfig {
   const { env, isLocal, sourcemap } = getEnvironmentVars(mode)
 
   return {
     build: createBuildConfig({ isLocal, sourcemap }),
-    css: createCssConfig({ sourcemap }),
+    css: createCssConfig(),
+    dev: { sourcemap: { css: sourcemap } },
     plugins: createPlugins(),
     resolve: { alias: aliases },
     server: createServerConfig({ env }),

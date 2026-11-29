@@ -13,16 +13,14 @@ class UserSeeder extends Seeder
 {
     public function run(): void
     {
-        $defaultPassword = Hash::make(env('DEFAULT_PASSWORD', 'password'));
-
         // Static users with known identities — useful for targeted testing.
+        // csvToSql() gives them the default password, as the CSV has none.
         DB::statement(csvToSql(User::class, database_path('seeders/data/Local/users.csv')));
-        DB::table(User::make()->getTable())
-            ->whereNull('password')
-            ->update(['password' => $defaultPassword]);
 
         // Random users for pagination/search testing.
         User::factory(10)
-            ->create(['password' => $defaultPassword]);
+            ->create([
+                User::resolveColumn('password') => Hash::make(config()->string('seeding.default_password')),
+            ]);
     }
 }

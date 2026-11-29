@@ -3,9 +3,19 @@
   "extends": "@zairakai/js-dev-tools/tsconfig",
   "compilerOptions": {
     "lib": ["ES2022", "DOM", "DOM.Iterable"],
-    "outDir": "dist",
-    "rootDir": "resources/js"
+    "types": ["node"],
+    "noEmit": true,
+    "allowImportingTsExtensions": true,
+    "paths": {
+      "@/*": ["./resources/js/*"],
+      "@scss/*": ["./resources/scss/*"]
+    }
   },
-  "include": ["resources/js/**/*"],
-  "exclude": ["node_modules", "dist", "build", "public", "vendor", "**/*.test.ts", "**/*.spec.ts"]
+  "include": [
+    "resources/js/**/*",
+    "tests/js/**/*",
+    "vite.config.ts",
+    "vite.modules.ts"
+  ],
+  "exclude": ["node_modules", "dist", "build", "public", "vendor"]
 }

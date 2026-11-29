@@ -36,30 +36,31 @@
     "postinstall": "bash node_modules/@zairakai/js-dev-tools/scripts/setup-project.sh --silent || true"
   },
   "devDependencies": {
-    "@vitejs/plugin-vue": "^6.0.5",
-    "@vitest/coverage-v8": "^4.0.0",
-    "@zairakai/js-dev-tools": "^3.0.0",
-    "jsdom": "^26.0.0",
-    "knip": "^5.0.0",
-    "laravel-vite-plugin": "^3.2.0",
-    "sass": "^1.98.0",
-    "typescript": "^5.9.3",
-    "vite": "^8.3.2",
-    "vitest": "^4.0.0",
-    "vue-tsc": "^2.0.0"
+    "@types/node": "latest",
+    "@vitejs/plugin-vue": "latest",
+    "@vitest/coverage-v8": "latest",
+    "@zairakai/js-dev-tools": "latest",
+    "jsdom": "latest",
+    "knip": "latest",
+    "laravel-vite-plugin": "latest",
+    "sass": "latest",
+    "typescript": "latest",
+    "vite": "latest",
+    "vitest": "latest",
+    "vue-tsc": "latest"
   },
   "dependencies": {
-    "@vueuse/core": "^14.2.1",
-    "@zairakai/js-http-client": "^1.0.0",
-    "@zairakai/js-i18n": "^1.0.0",
-    "@zairakai/js-utils": "^1.0.0",
-    "@zairakai/mithril-scss": "^1.0.0",
-    "@zairakai/vue-components": "^1.1.0",
-    "pinia": "^2.3.1",
-    "pinia-orm": "^1.10.2",
-    "vue": "^3.5.30",
-    "vue-router": "^4.6.4",
-    "zod": "^4.0.0"
+    "@vueuse/core": "latest",
+    "@zairakai/js-http-client": "latest",
+    "@zairakai/js-i18n": "latest",
+    "@zairakai/js-utils": "latest",
+    "@zairakai/mithril-scss": "latest",
+    "@zairakai/vue-components": "latest",
+    "pinia": "latest",
+    "pinia-orm": "latest",
+    "vue": "latest",
+    "vue-router": "latest",
+    "zod": "latest"
   },
   "browserslist": [
     "defaults and fully supports es6-module"
