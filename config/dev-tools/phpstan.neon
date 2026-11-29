@@ -2,12 +2,13 @@
 # For full Laravel apps that consume laravel-dev-tools
 
 includes:
-    - ../../vendor/larastan/larastan/extension.neon
-    - ../../vendor/zairakai/laravel-dev-tools/config/base.neon
+  - ../../vendor/larastan/larastan/extension.neon
+  - ../../vendor/zairakai/laravel-dev-tools/config/phpstan.neon
+  - baseline.neon
 
 parameters:
-    paths:
-        - ../../app
-        - ../../tests
+  paths:
+    - ../../app
+    - ../../tests
 
-    tmpDir: ../../build/phpstan
+  tmpDir: ../../build/phpstan
