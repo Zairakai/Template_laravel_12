@@ -5,7 +5,7 @@ declare(strict_types=1);
 namespace App\Models\Auth;
 
 use App\Models\BaseAuthenticatable;
-use Database\Factories\UserFactory;
+use Database\Factories\Auth\UserFactory;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\Relations\HasOne;
