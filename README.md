@@ -1,3 +1,55 @@
+<!-- template:start -->
+<p align="center">
+  <img src="resources/images/banner.png" width="720" alt="Zairakai Laravel 12 template: start a new Laravel 12 and Vue application" />
+</p>
+
+# Zairakai Laravel 12 Template
+
+[![Main][tpl-pipeline-main-badge]][tpl-pipeline-main-link]
+[![Develop][tpl-pipeline-develop-badge]][tpl-pipeline-develop-link]
+
+Template of a new Zairakai application: Laravel 12, Vue 3 and TypeScript, Pest, Docker Compose, and the quality tooling of `zairakai/laravel-dev-tools` and `@zairakai/js-dev-tools`.
+
+It holds the application and what the dev-tools do not publish. The rest comes from the dev-tools when you install, so a new application starts up to date.
+
+<details>
+<summary>Start a new application from this template</summary>
+
+1. Copy this folder, then run `bash scripts/init.sh`. It asks for the slug, the display name, the description, the Composer vendor and the GitLab path, replaces the placeholders, installs in Docker (npm, then Composer), publishes the files of the dev-tools in full-stack mode, formats them with `make quality-fix` and removes itself.
+2. Reduce `.gitignore` to what the new repository really needs: it lists a lot on purpose, so delete the groups that do not apply. Keep the personal blocks of the [handbook standard][gitignore-standard].
+3. Replace the banner and the icon in `resources/images/`, then fill in the README.
+
+</details>
+
+<details>
+<summary>What the dev-tools publish and what stays in the template</summary>
+
+| Published by `laravel-dev-tools` and `js-dev-tools` | Kept in the template |
+| :--- | :--- |
+| `.editorconfig`, `.markdownlint.json` and the configs of `config/dev-tools/` (Rector, ESLint, Prettier, Stylelint, the ignore files and the Markdown config) | The application: `app/`, `bootstrap/`, `config/`, `database/`, `public/`, `resources/`, `routes/`, `stubs/`, `tests/` |
+| `Makefile`, `.gitlab-ci.yml` (full-stack), the git hooks, `SECURITY.md`, `CONTRIBUTING.md` and `CODE_OF_CONDUCT.md`, then `LICENSE` and `.gitattributes` | `composer.json`, `package.json`, `vite.config.ts`, `tsconfig.json`, and the application configs of `config/dev-tools/` (PHPStan, its baseline, PHPUnit, PHPInsights, Vitest with the Vue plugin and the `@` alias, Knip) |
+| The lock files, made by the install | `.make/` (the Docker targets), `.docker/`, `docker-compose.yml`, the `.env.*` files |
+| | `.gitignore`, `README.md`, `scripts/init.sh` and its tests, removed after the first run |
+
+Every package is `latest` (npm) or `*` (Composer), so a new application starts up to date: after the install, `init.sh` writes the range of the version that was installed. Only PHP and Laravel 12 keep a range, since the major is what the template is.
+
+</details>
+
+The README of the new application starts below the line: `init.sh` removes everything above it.
+
+[tpl-pipeline-main-badge]: https://gitlab.com/zairakai/templates/laravel-12/badges/main/pipeline.svg?ignore_skipped=true&key_text=Main
+[tpl-pipeline-main-link]: https://gitlab.com/zairakai/templates/laravel-12/-/commits/main
+[tpl-pipeline-develop-badge]: https://gitlab.com/zairakai/templates/laravel-12/badges/develop/pipeline.svg?ignore_skipped=true&key_text=Develop
+[tpl-pipeline-develop-link]: https://gitlab.com/zairakai/templates/laravel-12/-/commits/develop
+[gitignore-standard]: https://gitlab.com/zairakai/handbook/-/blob/main/standards/gitignore.md
+
+---
+<!-- template:end -->
+
+<p align="center">
+  <img src="resources/images/banner.png" width="720" alt="{{APP_NAME}}: {{APP_DESCRIPTION}}" />
+</p>
+
 # {{APP_NAME}}
 
 > {{APP_DESCRIPTION}}
@@ -9,21 +61,9 @@
 
 ## Setup
 
-### 1. Replace placeholders
+`init.sh` installed the dependencies and published the dev-tools files. Run `make help` to see all the available targets.
 
-Search and replace the following across the project before anything else:
-
-| Placeholder | Example | Files |
-| :--- | :--- | :--- |
-| `{{VENDOR}}` | `zairakai` | `composer.json` |
-| `{{APP_SLUG}}` | `my-app` | `composer.json`, `package.json`, `package-lock.json`, `.env.example`, `.env.production`, `.gitlab-ci.yml` |
-| `{{APP_NAME}}` | `My App` | `README.md`, `composer.json`, `.env.example`, `.env.production` |
-| `{{APP_DESCRIPTION}}` | `Short description` | `README.md`, `package.json` |
-| `{{GITLAB_PATH}}` | `zairakai/apps/my-app` | `composer.json`, `package.json` |
-
-> **Also update manually:** `composer.json` → `keywords[]`, `authors[]` — prefilled with template values.
-
-### 2. Configure environment
+### 1. Configure environment
 
 ```bash
 cp .env.example .env
@@ -35,22 +75,15 @@ cp .env.example .env
 > | Variable | Default | Description |
 > | :--- | :--- | :--- |
 > | `ADMIN_EMAIL` | `admin@example.com` | Email of the admin account created by `Common/UserSeeder` |
-> | `ADMIN_PASSWORD` | value of `DEFAULT_PASSWORD` | Password override for the admin account |
-> | `DEFAULT_PASSWORD` | `password` | Default password applied to all seeded accounts |
+> | `DEFAULT_PASSWORD` | `password` | Password of every seeded account, the admin included |
 
-### 3. Start & install
+### 2. Start the services
 
 ```bash
 make up
-make shell          # enter PHP container
-composer install    # also runs dev-tools setup automatically
-exit
-make shell-node     # enter Node container
-npm install         # also runs js-dev-tools setup automatically
-exit
 ```
 
-### 4. Initialize
+### 3. Initialize
 
 ```bash
 make shell
@@ -59,13 +92,11 @@ php artisan migrate
 exit
 ```
 
-> **Note:** `composer install` and `npm install` automatically configure dev-tools
-> (Makefile targets, quality configs, git hooks) via their respective `postinstall` hooks.
-> Run `make help` to see all available targets.
->
-> **JS targets** (`package-install`, `package-update`, ESLint, Stylelint, Knip, TypeScript…)
-> are only available after `npm install` — `fullstack.mk` loads them conditionally from
-> `node_modules/@zairakai/js-dev-tools`. Run `npm install` before using any JS-related make target.
+> **Note:** after a fresh clone, `composer install` and `npm install` configure the
+> dev-tools (Makefile targets, quality configs, git hooks) through their
+> `postinstall` hooks. The JS targets (ESLint, Stylelint, Knip, TypeScript…) are
+> available after `npm install`: `fullstack.mk` loads them from
+> `node_modules/@zairakai/js-dev-tools`.
 
 ## Usage
 
